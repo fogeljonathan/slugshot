@@ -16,6 +16,7 @@ func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
 	SIGNALS.spawn_bullet.connect(_on_spawn_bullet)
 	SIGNALS.spawn_goop.connect(_on_spawn_goop)
+	SIGNALS.game_restart.connect(_on_game_restart)
 	
 func _process(delta: float) -> void:
 	if Time.get_ticks_msec() - time_since_shaker_spawn_ms > shaker_spawn_delay_ms:
@@ -26,7 +27,6 @@ func _process(delta: float) -> void:
 		time_since_shaker_spawn_speedup = Time.get_ticks_msec()
 		shaker_spawn_delay_ms *= 1 - shaker_spawn_delay_speedup_percent
 		level += 1
-		
 		SIGNALS.level_change.emit(level)
 
 func _on_spawn_bullet(spawn_position: Vector2, spawn_rotation: float, spawn_speed: float) -> void:
@@ -53,3 +53,16 @@ func _on_spawn_goop(pos, thisscale):
 	b.scale = Vector2(thisscale,thisscale)
 	
 	get_node("bullets").add_child(b)
+
+func _on_game_restart():
+	# despawn bullets
+	var bullets_node = get_node("bullets")
+	for child in bullets_node.get_children():
+		child.queue_free()
+	
+	var shakers_node = get_node("shakers")
+	for child in shakers_node.get_children():
+		child.queue_free()
+		
+	level = 0
+	SIGNALS.level_change.emit(level)

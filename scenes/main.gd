@@ -5,6 +5,7 @@ extends Node
 
 func _ready() -> void:
 	SIGNALS.game_over.connect(_on_game_over)
+	SIGNALS.game_restart.connect(_on_game_restart)
 	SIGNALS.pause.connect(_on_pause)
 	SIGNALS.unpause.connect(_on_unpause)
 
@@ -24,4 +25,9 @@ func _on_unpause():
 	$SubViewportContainer/UI/pausemenu.visible = false
 
 func _on_game_over():
-	print("ruh roh... need to do this still.")
+	paused = true
+	$SubViewportContainer/UI/gameovermenu.visible = true
+
+func _on_game_restart():
+	paused = false
+	$SubViewportContainer/UI/gameovermenu.visible = false

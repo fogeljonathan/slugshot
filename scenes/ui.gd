@@ -1,6 +1,7 @@
 extends Control
 
-@onready var lives = 4
+var maxlives = 4
+@onready var lives = maxlives
 @onready var score = 0
 
 var maxshots = 5
@@ -12,6 +13,7 @@ func _ready():
 	SIGNALS.shaker_hits_player.connect(_on_shaker_hits_player)
 	SIGNALS.spawn_bullet.connect(_do_ammo_change)
 	SIGNALS.reload_gun.connect(_do_ammo_reload)
+	SIGNALS.game_restart.connect(_on_game_restart)
 	
 	var livesleft = ""
 	for i in range(1,lives+1) :
@@ -34,7 +36,7 @@ func _do_ammo_change(spawn_position:Vector2, spawn_rotation:float, spawn_speed:f
 		shotsleft = shotsleft+"\u204C"
 	$ammo.text =  shotsleft
 	
-func _do_ammo_reload():
+func _do_ammo_reload() -> void:
 	shots = maxshots
 	
 	var shotsleft = ""
@@ -42,7 +44,7 @@ func _do_ammo_reload():
 		shotsleft = shotsleft+"\u204C"
 	$ammo.text =  shotsleft
 	
-func _on_level_change(new_level):
+func _on_level_change(new_level) -> void:
 	var prefix = ""
 	var suffix = ""
 	if new_level > 5:
@@ -63,7 +65,7 @@ func _on_level_change(new_level):
 		
 	$level.text = "Level " + prefix + str(new_level) + suffix
 	
-func _on_bullet_hits_shaker():
+func _on_bullet_hits_shaker() -> void:
 	score += 1
 	var prefix = ""
 	var suffix = ""
@@ -86,7 +88,7 @@ func _on_bullet_hits_shaker():
 	$score.text = "Score: " + prefix + str(score) + suffix
 	
 
-func _on_shaker_hits_player():
+func _on_shaker_hits_player() -> void:
 	lives -= 1
 	var prefix = ""
 	var suffix = ""
@@ -96,7 +98,7 @@ func _on_shaker_hits_player():
 		suffix = "[/shake]" + suffix
 		
 	var livesleft = ""
-	for i in range(1,lives) :
+	for i in range(1,lives+1) :
 		livesleft = livesleft+"\u2764"
 	
 	$lives.text = prefix + livesleft + suffix
@@ -106,16 +108,32 @@ func _on_shaker_hits_player():
 
 
 func _on_gameovertry_pressed() -> void:
-	pass # Replace with function body.
-
+	SIGNALS.emit_signal("game_restart")
 
 func _on_gameoverquit_pressed() -> void:
 	get_tree().quit() 
 
-
 func _on_pause_continue_pressed() -> void:
 	SIGNALS.emit_signal("unpause")
 
-
 func _on_pause_quit_pressed() -> void:
 	get_tree().quit() 
+	
+func _on_game_restart() -> void:
+
+	_do_ammo_reload()
+	
+	lives = maxlives
+	var prefix = ""
+	var suffix = ""
+	if lives < 2:
+		prefix = prefix + "[shake]"
+		suffix = "[/shake]" + suffix
+	var livesleft = ""
+	for i in range(1,lives) :
+		livesleft = livesleft+"\u2764"
+	$lives.text = prefix + livesleft + suffix
+	
+	score = -1
+	_on_bullet_hits_shaker()
+	
