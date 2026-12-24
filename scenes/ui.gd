@@ -7,6 +7,9 @@ var maxlives = 4
 var maxshots = 5
 @onready var shots = maxshots
 
+var heart_sprite_bbcode = "[img height=1.2em]res://assets/sprites/ui/heart.png[/img]"
+var bullet_sprite_bbcode = "[img height=1.2em]res://assets/sprites/ui/bullet.png[/img]"
+
 func _ready():
 	SIGNALS.level_change.connect(_on_level_change)
 	SIGNALS.bullet_hits_shaker.connect(_on_bullet_hits_shaker)
@@ -17,12 +20,12 @@ func _ready():
 	
 	var livesleft = ""
 	for i in range(1,lives+1) :
-		livesleft = livesleft+"\u2764"
+		livesleft = livesleft+heart_sprite_bbcode
 	$lives.text =  livesleft
 
 	var shotsleft = ""
 	for i in range(1,shots+1) :
-		shotsleft = shotsleft+"\u204C"
+		shotsleft = shotsleft+bullet_sprite_bbcode
 	$ammo.text =  shotsleft
 
 func _process(delta: float) -> void:
@@ -33,7 +36,7 @@ func _do_ammo_change(spawn_position:Vector2, spawn_rotation:float, spawn_speed:f
 	
 	var shotsleft = ""
 	for i in range(1,shots+1) :
-		shotsleft = shotsleft+"\u204C"
+		shotsleft = shotsleft+bullet_sprite_bbcode
 	$ammo.text =  shotsleft
 	
 func _do_ammo_reload() -> void:
@@ -41,7 +44,7 @@ func _do_ammo_reload() -> void:
 	
 	var shotsleft = ""
 	for i in range(1,shots+1) :
-		shotsleft = shotsleft+"\u204C"
+		shotsleft = shotsleft+bullet_sprite_bbcode
 	$ammo.text =  shotsleft
 	
 func _on_level_change(new_level) -> void:
@@ -99,7 +102,7 @@ func _on_shaker_hits_player() -> void:
 		
 	var livesleft = ""
 	for i in range(1,lives+1) :
-		livesleft = livesleft+"\u2764"
+		livesleft = livesleft+heart_sprite_bbcode
 	
 	$lives.text = prefix + livesleft + suffix
 	
@@ -126,12 +129,9 @@ func _on_game_restart() -> void:
 	lives = maxlives
 	var prefix = ""
 	var suffix = ""
-	if lives < 2:
-		prefix = prefix + "[shake]"
-		suffix = "[/shake]" + suffix
 	var livesleft = ""
-	for i in range(1,lives) :
-		livesleft = livesleft+"\u2764"
+	for i in range(1,lives+1) :
+		livesleft = livesleft+heart_sprite_bbcode
 	$lives.text = prefix + livesleft + suffix
 	
 	score = -1

@@ -20,7 +20,7 @@ func _process(delta: float) -> void:
 	if Time.get_ticks_msec() - last_gooped_time > goop_spawn_time_ms:
 			last_gooped_time = Time.get_ticks_msec()
 			SIGNALS.emit_signal("spawn_goop", self.global_position, 1)
-			
+	
 func _on_pause() -> void:
 	stored_vel = self.linear_velocity
 	
