@@ -66,3 +66,4 @@ func _on_game_restart():
 		
 	level = 0
 	SIGNALS.level_change.emit(level)
+	shaker_spawn_delay_ms = 2000
