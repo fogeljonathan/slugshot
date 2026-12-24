@@ -2,8 +2,14 @@ extends Node
 
 @onready var paused = false
 @onready var gameovered = false
+var opacity_tween: Tween
 
 func _ready() -> void:
+	opacity_tween = create_tween().set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_SINE)
+	opacity_tween.tween_property($faderthingy, "self_modulate:a", 0, .25)
+	await get_tree().create_timer(.25).timeout
+	$faderthingy.visible = false
+	
 	SIGNALS.game_over.connect(_on_game_over)
 	SIGNALS.game_restart.connect(_on_game_restart)
 	SIGNALS.pause.connect(_on_pause)

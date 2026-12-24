@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://v0incl2egw55"]
 
 [ext_resource type="Script" uid="uid://unfc0ej3ftpu" path="res://scenes/ui/splash.gd" id="1_sykqw"]
-[ext_resource type="Texture2D" uid="uid://bdws0xt7uc0ld" path="res://assets/sprites/ui/fogelsgoames1.png" id="2_fgod4"]
+[ext_resource type="Texture2D" uid="uid://b5ovryhfh34w5" path="res://assets/sprites/ui/fogelsgoames2.png" id="2_sykqw"]
+[ext_resource type="Theme" uid="uid://cwhypcanuoqiu" path="res://assets/resources/mytheme.tres" id="3_fgod4"]
 
 [node name="Splash" type="Control" unique_id=1538234481]
 layout_mode = 3
@@ -22,10 +23,59 @@ grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
 [node name="logo" type="Sprite2D" parent="." unique_id=823783800]
+visible = false
 texture_filter = 1
 position = Vector2(240, 135)
 scale = Vector2(0.35277784, 0.35277784)
-texture = ExtResource("2_fgod4")
+texture = ExtResource("2_sykqw")
+
+[node name="story" type="RichTextLabel" parent="." unique_id=1721632840]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_right = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_fgod4")
+bbcode_enabled = true
+text = "Your name is Mr. Slug.
+
+Father of two, husband to one, but a lover to all.
+
+The Royal Courts of the Salty Kingdom, under command of [shake]King Shaker IV[/shake], has found you guilty of tax evasion. It wasn't really your fault, the tax code changed recently! Unfortunately, [shake]King Shaker IV[/shake] loves the [rainbow]death penalty[/rainbow]. Maybe if you make it out alive, you can lobby against it.
+
+[wave]Survive![/wave]
+
+[pulse]PRESS ANY BUTTON TO ADVANCE[/pulse]"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="controls" type="RichTextLabel" parent="." unique_id=1113430552]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_right = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_fgod4")
+bbcode_enabled = true
+text = "CONTROLS
+
+L. CLICK ... Shoot
+SPACE ....... Pause
+WASD ......... Move
+
+
+[pulse]PRESS ANY BUTTON TO ADVANCE[/pulse]"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="faderthingy" type="ColorRect" parent="." unique_id=1589054113]
 layout_mode = 1
